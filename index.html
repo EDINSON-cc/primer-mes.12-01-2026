@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Primer Mes 💕</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ffd6e0, #fff0f5);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Tarjeta centrada */
+.tarjeta {
+    background: rgba(255,255,255,0.95);
+    width: 90%;
+    max-width: 450px;
+    padding: 30px 22px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 0 18px rgba(255, 182, 193, 0.4), 0 0 45px rgba(255, 105, 180, 0.3);
+    position: relative;
+    z-index: 2;
+    max-height: 80vh;
+    overflow-y: auto; /* Para mensaje largo */
+}
+
+h1 {
+    color: #e6007e;
+    font-size: 2em;
+}
+p {
+    font-size: 1.2em;
+    color: #444;
+    margin: 12px 0;
+}
+
+/* Botón */
+button {
+    padding: 14px 22px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 18px;
+    cursor: pointer;
+    margin-top: 18px;
+    background: linear-gradient(45deg, #ff77aa, #ffb6c1);
+    color: white;
+    position: relative;
+}
+
+/* Contenedor de mensaje largo */
+.mensaje-largo {
+    margin-top: 15px;
+    font-size: 1em;
+    color: #e6007e;
+    line-height: 1.4;
+    max-height: 220px;
+    overflow-y: auto;
+    text-align: left;
+    padding: 12px;
+    background: rgba(255, 182, 193, 0.2);
+    border-radius: 12px;
+}
+
+/* Firma */
+.firma {
+    margin-top: 15px;
+    font-size: 1em;
+    color: #555;
+    font-style: italic;
+}
+
+/* Corazones y estrellas mágicos */
+.corazon, .estrella {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.5;
+    animation: flotarLento infinite linear;
+}
+
+@keyframes flotarLento {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(10deg); }
+    100% { transform: translateY(0) rotate(-10deg); }
+}
+
+.corazon {
+    font-size: 40px;
+}
+
+.estrella {
+    font-size: 35px;
+    color: #ffd700;
+}
+</style>
+</head>
+<body>
+
+<!-- Música -->
+<audio id="musica" loop>
+    <source src="jhu.ogg" type="audio/ogg">
+    Tu navegador no soporta audio.
+</audio>
+
+<div class="tarjeta" id="tarjeta">
+    <h1>Feliz Primer Mes, CIELO 💕</h1>
+    <p>"Existe creencias donde se dice que dos almas destinadas a estar enlazadas siempre se volveran a reencotrar. Espero seas la mía💕."</p>
+    <button id="btnMensaje">Ver mensaje secreto 💌</button>
+</div>
+
+<script>
+const tarjeta = document.getElementById("tarjeta");
+const btnMensaje = document.getElementById("btnMensaje");
+const musica = document.getElementById("musica");
+
+// Mostrar mensaje secreto y reproducir música
+function mostrarMensaje() {
+    musica.play().catch(e => console.log("Se requiere interacción para reproducir música.", e));
+
+    tarjeta.innerHTML = `
+        <h1>¡Feliz Primer mes, CIELO!💕</h1>
+        <p>30 días juntos. ¿Todo es un sueño? Y si así lo fuese, no me despierten que es el ensueño perfecto que tanto anhelé.💕🌸</p>
+        <div class="mensaje-largo">
+            <p>Mi amoooor jsssksjsks, ya pasaron 30 días desde que iniciamos esta relación, una que nunca imaginamos que llegara a darse y no me arrepiento💕.</p>
+            <p>Siento una emoción tan grande, tan inexplicable como tu mira, como tu sonrisa y déjame decirte que siempre me parecía lindo, hay algo ahí que simplemente me deja sin palabras y solo me den ganas de contemplar, así como los aterdeceres que tanto me gustan💕</p>
+            <p>¿Sabes, amor?¿Recuerdas que te dije que todo esto seguramente es un sueño? Bueno déjame decirte que sigo creyendo lo mismo jajaja, es difícil de explicar esta sensación como dije, espero seguir soñando si asi lo fuera. Es como cuando logras complir alguna meta que alguna vez dejaste atrás creyendo que nunca se podría dar, no sé otra manera de explicarlo pero siento eso amor. Bueno es algo que me agrada y me pone feliz💕.</p>
+            <P>Dejando todo eso de la lado, quiero que sepas que estoy apoyarte, para comprenderte, para amarte más y más, para quererte, para apresiarte, y para muchas cosas más. Estoy para todo eso mi vida, no solo para celebrar momentos lindos, sino también para consolarte, para protegerte y siempre estar en los malos momentos, de lo contrario habré fallado como enamorado.</P>
+            <p>Quiero crecer contigo, crecer y fortalecer nuestra relación así como tambien nuestros objetivos y metas. No solo deseo una relación donde hay solo afecto, no solo besitos por aquí y por allá, considero que esos tipos de relaciones las puede tener cual pareja del mundo, cosas superficiales. Y bueno por lo poco que estamos conociéndonos que he dado cuenta y puedo concluir que tú tienes muchas ganas de comerte al mundo entero, no te gusta estar de brazos cruzados y eso me encanta, saber que mi enamorada quiere salir adelantes de muchas formas posibles, hace que considere que tomé la mejor decisión al elegirte y no me arrepiento. Estoy para apoyarte hasta donde tú desees que lo haga.💕</p>
+            <p>Espero poder escribir muchos libros a tu lado, cada día con cada capítulo, cada mes con cada temporada, cada año con cada libro nuevo que esté entrelazado con el anterior...💕</p>
+            <p>Dicho todo eso mi vida, solo espero que lo nuestro sea duradero, pasito a pasito, con calma, resiliencia y amor.</p> 
+            <P>💕TE AMO MUCHOOO MI VIDA💕 Y NUEVAMENTE 🌸FELIZ PRIMER MES🌸💌</P>
+            
+        <div class="firma">Con amor, Edinson ❤️</div>
+    `;
+
+    iniciarMagia();
+}
+
+// Lluvia mágica de corazones y estrellas acumulativos
+function iniciarMagia() {
+    setInterval(() => {
+        // Crear varios corazones
+        for(let i=0; i<5; i++){
+            const c = document.createElement("div");
+            c.className = "corazon";
+            c.textContent = "❤️";
+            c.style.left = Math.random() * window.innerWidth + "px";
+            c.style.top = Math.random() * window.innerHeight + "px";
+            c.style.fontSize = (Math.random()*25 + 40) + "px";
+            document.body.appendChild(c);
+        }
+
+        // Crear varias estrellas
+        for(let i=0; i<5; i++){
+            const s = document.createElement("div");
+            s.className = "estrella";
+            s.textContent = "⭐";
+            s.style.left = Math.random() * window.innerWidth + "px";
+            s.style.top = Math.random() * window.innerHeight + "px";
+            s.style.fontSize = (Math.random()*20 + 35) + "px";
+            document.body.appendChild(s);
+        }
+    }, 500);
+}
+
+btnMensaje.addEventListener("click", mostrarMensaje);
+</script>
+
+</body>
+</html>
